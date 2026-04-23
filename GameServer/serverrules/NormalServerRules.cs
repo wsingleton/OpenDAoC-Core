@@ -21,6 +21,9 @@ namespace DOL.GS.ServerRules
 			if (!base.IsAllowedToAttack(attacker, defender, quiet))
 				return false;
 
+			if (attacker is GameNPC && defender is GameNPC && attacker.HasForcedAttackTarget(defender))
+				return true;
+
 			GameNPC npcAttacker = attacker as GameNPC;
 
 			if (npcAttacker != null && npcAttacker.Brain is IControlledBrain attackerBrain)

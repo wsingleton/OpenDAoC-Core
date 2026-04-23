@@ -382,6 +382,10 @@ namespace DOL.GS.ServerRules
             if (defender is GameNPC)
                 if ((((GameNPC)defender).Flags & GameNPC.eFlags.PEACE) != 0)
                     return false;
+
+            if (attacker is GameNPC && defender is GameNPC && attacker.HasForcedAttackTarget(defender))
+                return true;
+
             // Players can't attack mobs while they have immunity
             if (playerAttacker != null && defender != null)
             {
