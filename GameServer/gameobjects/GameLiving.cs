@@ -2428,11 +2428,20 @@ namespace DOL.GS
 			return GetModifiedBase(GetResistTypeForDamage(damageType));
 		}
 
+		public const string GM_FORCED_ATTACK_TARGET_PROPERTY = "GM_FORCED_ATTACK_TARGET";
+
 		/// <summary>
 		/// Stores temporary properties on this living.
 		/// Beware to use unique keys so they do not interfere
 		/// </summary>
 		public PropertyCollection TempProperties { get; } = new();
+
+		public bool HasForcedAttackTarget(GameLiving defender)
+		{
+			return defender != null &&
+			       !ReferenceEquals(this, defender) &&
+			       ReferenceEquals(TempProperties.GetProperty<GameLiving>(GM_FORCED_ATTACK_TARGET_PROPERTY), defender);
+		}
 
 		/// <summary>
 		/// Gets or Sets the effective level of the Object
